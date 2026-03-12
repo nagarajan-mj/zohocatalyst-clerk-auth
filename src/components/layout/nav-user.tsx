@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router'
+import { useUser } from '@clerk/react'
 import {
   BadgeCheck,
   Bell,
@@ -26,17 +27,22 @@ import {
 } from '@/components/ui/sidebar'
 import { SignOutDialog } from '@/components/sign-out-dialog'
 
-type NavUserProps = {
-  user: {
-    name: string
-    email: string
-    avatar: string
-  }
-}
+export function NavUser() {
 
-export function NavUser({ user }: NavUserProps) {
   const { isMobile } = useSidebar()
   const [open, setOpen] = useDialogState()
+  const { user: clerkUser } = useUser()
+
+  const user = {
+    name: clerkUser?.fullName ?? clerkUser?.firstName ?? 'User',
+    email: clerkUser?.primaryEmailAddress?.emailAddress ?? '',
+    avatar: clerkUser?.imageUrl ?? '',
+    initials:
+      `${clerkUser?.firstName?.[0] ?? ''}${clerkUser?.lastName?.[0] ?? ''}`.toUpperCase() ||
+      'U',
+    firstName: clerkUser?.firstName ?? '',
+    lastName: clerkUser?.lastName ?? '',
+  }
 
   return (
     <>
@@ -50,7 +56,9 @@ export function NavUser({ user }: NavUserProps) {
               >
                 <Avatar className='h-8 w-8 rounded-lg'>
                   <AvatarImage src={user.avatar} alt={user.name} />
-                  <AvatarFallback className='rounded-lg'>SN</AvatarFallback>
+                  <AvatarFallback className='rounded-lg'>
+                    {user.initials}
+                  </AvatarFallback>
                 </Avatar>
                 <div className='grid flex-1 text-start text-sm leading-tight'>
                   <span className='truncate font-semibold'>{user.name}</span>
@@ -69,7 +77,9 @@ export function NavUser({ user }: NavUserProps) {
                 <div className='flex items-center gap-2 px-1 py-1.5 text-start text-sm'>
                   <Avatar className='h-8 w-8 rounded-lg'>
                     <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback className='rounded-lg'>SN</AvatarFallback>
+                    <AvatarFallback className='rounded-lg'>
+                      {user.initials}
+                    </AvatarFallback>
                   </Avatar>
                   <div className='grid flex-1 text-start text-sm leading-tight'>
                     <span className='truncate font-semibold'>{user.name}</span>

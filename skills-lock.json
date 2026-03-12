@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "skills": {
+    "frontend-design": {
+      "source": "vercel-labs/agent-eval",
+      "sourceType": "github",
+      "computedHash": "063a0e6448123cd359ad0044cc46b0e490cc7964d45ef4bb9fd842bd2ffbca67"
+    },
+    "react-vite-best-practices": {
+      "source": "asyrafhussin/agent-skills",
+      "sourceType": "github",
+      "computedHash": "7f2f16a252b5333620d38ea61b5f361a365b0f915531798e1b8b6ad003cdbae8"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-eval",
+      "sourceType": "github",
+      "computedHash": "c2132495f91c8fd53a6f8957203b3dfc083adfa66585746349f747150b686f6a"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-eval",
+      "sourceType": "github",
+      "computedHash": "a6a44d5498f7e8f68289902f3dedfc6f38ae0cee1e96527c80724cf27f727c2a"
+    }
+  }
+}

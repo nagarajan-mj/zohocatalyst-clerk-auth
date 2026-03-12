@@ -4,6 +4,14 @@
 
 @custom-variant dark (&:is(.dark *));
 
+:root {
+  --clerk-border-radius: 0rem;
+}
+
+.dark {
+  --clerk-border-radius: 0rem;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
