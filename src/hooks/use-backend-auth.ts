@@ -1,39 +1,44 @@
 import { useQuery } from '@tanstack/react-query'
 import { useAuth, useUser } from '@clerk/react'
-import { setAuthToken } from '@/lib/api-client'
 import { registerLogin } from '@/lib/backend-auth'
+import { catalystSigninWithJwt } from '@/lib/catalyst/auth'
 
 /**
  * After Clerk authenticates the user, this hook:
- * 1. Gets Clerk's signed session JWT via `getToken()`
- * 2. POSTs it (along with firstName, lastName, email) to the backend
- * 3. Stores the resulting backend access token in the axios client
+ * 1. Calls `catalystSigninWithJwt` with a callback
+ * 2. The callback gets Clerk's signed session JWT via `getToken()`
+ * 3. POSTs it to the backend, which returns `{ client_id, scopes, jwt_token }`
+ * 4. The Catalyst SDK uses those credentials to create a session
  *
  * Place this hook inside the authenticated route guard so it fires
- * once per session, right after Clerk confirms `isSignedIn`.
+ * once per session when there is no active Catalyst session.
  */
-export function useBackendAuth() {
+export function useBackendAuth({ enabled = true }: { enabled?: boolean } = {}) {
   const { getToken, isSignedIn } = useAuth()
   const { user } = useUser()
 
   return useQuery({
     queryKey: ['backend-auth', user?.id],
     queryFn: async () => {
-      const clerkToken = await getToken()
-      if (!clerkToken) throw new Error('No Clerk session token available')
+      await catalystSigninWithJwt(async () => {
+        const clerkToken = await getToken()
+        if (!clerkToken) throw new Error('No Clerk session token available')
 
-      const response = await registerLogin(clerkToken)
+        const response = await registerLogin(clerkToken)
+        const resData = response?.data || response || {}
 
-      // If the backend returns an access token, set it on the axios client
-      // so subsequent API calls are automatically authenticated.
-      if (response?.accessToken) {
-        setAuthToken(response.accessToken)
-      }
+        console.log('[useBackendAuth] Backend auth response:', resData)
 
-      console.log('[useBackendAuth] Backend auth response:', response)
-      return response
+        return {
+          client_id: resData.client_id ?? '',
+          scopes: resData.scopes ?? '',
+          jwt_token: resData.jwt_token ?? '',
+        }
+      })
+
+      return { success: true }
     },
-    enabled: !!isSignedIn && !!user,
+    enabled: !!isSignedIn && !!user && enabled,
     staleTime: Infinity, // only run once per session
     retry: 1,
   })

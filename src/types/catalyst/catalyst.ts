@@ -43,9 +43,16 @@ export type CatalystBucket = z.infer<typeof catalystBucketSchema>
 /**
  * Minimal surface of the Catalyst Auth API used by the app.
  */
+export interface CatalystJwtPayload {
+  client_id: string
+  scopes: string
+  jwt_token: string
+}
+
 export interface CatalystAuthAPI {
   isUserAuthenticated: () => Promise<{ content: CatalystAuthContent }>
   signOut: (redirectUrl: string) => Promise<void>
+  signinWithJwt: (cb: () => Promise<CatalystJwtPayload>) => Promise<void>
   generateAuthToken: () => Promise<{
     access_token: string
     expires_in?: number

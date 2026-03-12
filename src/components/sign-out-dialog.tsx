@@ -1,4 +1,5 @@
 import { useClerk } from '@clerk/react'
+import { catalystSignOut } from '@/lib/catalyst/auth'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 
 interface SignOutDialogProps {
@@ -10,7 +11,8 @@ export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
   const { signOut } = useClerk()
 
   const handleSignOut = () => {
-    signOut({ redirectUrl: '/sign-in' })
+    signOut()
+    catalystSignOut('/sign-in')
   }
 
   return (

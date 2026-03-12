@@ -28,7 +28,6 @@ import {
 import { SignOutDialog } from '@/components/sign-out-dialog'
 
 export function NavUser() {
-
   const { isMobile } = useSidebar()
   const [open, setOpen] = useDialogState()
   const { user: clerkUser } = useUser()

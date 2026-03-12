@@ -3,6 +3,7 @@ import {
   catalystAuthContentSchema,
   catalystUserSchema,
   type CatalystAuthContent,
+  type CatalystJwtPayload,
   type CatalystUser,
 } from '@/types/catalyst/catalyst'
 import { getCatalyst } from './client'
@@ -23,6 +24,21 @@ export async function catalystIsUserAuthenticated(): Promise<CatalystAuthContent
   }
 
   return parsed.data.content
+}
+/**
+ * Performs third-party authentication with the Catalyst SDK.
+ * Accepts a callback that is invoked by the SDK to fetch JWT credentials.
+ */
+export async function catalystSigninWithJwt(
+  cb: () => Promise<CatalystJwtPayload>
+): Promise<void> {
+  const sdk = getCatalyst()
+  try {
+    await sdk.auth.signinWithJwt(cb)
+  } catch (err) {
+    console.error('[catalystSigninWithJwt] Third-party auth failed', err)
+    throw new Error('Invalid response received from Catalyst thirdparty auth')
+  }
 }
 
 /**
