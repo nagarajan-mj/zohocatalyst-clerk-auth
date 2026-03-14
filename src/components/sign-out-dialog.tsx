@@ -10,9 +10,9 @@ interface SignOutDialogProps {
 export function SignOutDialog({ open, onOpenChange }: SignOutDialogProps) {
   const { signOut } = useClerk()
 
-  const handleSignOut = () => {
-    signOut()
-    catalystSignOut('/sign-in')
+  const handleSignOut = async () => {
+    await signOut()
+    await catalystSignOut('/sign-in')
   }
 
   return (

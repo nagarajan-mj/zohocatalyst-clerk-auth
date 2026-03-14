@@ -36,7 +36,10 @@ export async function catalystSigninWithJwt(
   try {
     await sdk.auth.signinWithJwt(cb)
   } catch (err) {
-    console.error('[catalystSigninWithJwt] Third-party auth failed', err)
+    if (import.meta.env.DEV) {
+      // eslint-disable-next-line no-console
+      console.error('[catalystSigninWithJwt] Third-party auth failed', err)
+    }
     throw new Error('Invalid response received from Catalyst thirdparty auth')
   }
 }
@@ -59,9 +62,11 @@ export async function catalystGetCurrentUser(): Promise<CatalystUser> {
 
 /**
  * Signs the current user in the Catalyst and redirects to the provided URL.
+ * Validates that the redirect URL is a relative path to prevent open-redirect attacks.
  */
 export function catalystSignInRedirect(redirectUrl: string) {
-  window.location.href = `${window.origin}/__catalyst/auth/login?redirect_url=${redirectUrl}`
+  const safeUrl = redirectUrl.startsWith('/') ? redirectUrl : '/'
+  window.location.href = `${window.origin}/__catalyst/auth/login?redirect_url=${encodeURIComponent(safeUrl)}`
 }
 
 /**
@@ -109,7 +114,10 @@ class CatalystAuthService {
 
       return this.accessToken
     } catch (error) {
-      console.error('Failed to generate Catalyst access token:', error)
+      if (import.meta.env.DEV) {
+        // eslint-disable-next-line no-console
+        console.error('Failed to generate Catalyst access token:', error)
+      }
       throw new Error('Authentication failed')
     }
   }

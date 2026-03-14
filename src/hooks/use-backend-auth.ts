@@ -24,10 +24,17 @@ export function useBackendAuth({ enabled = true }: { enabled?: boolean } = {}) {
         const clerkToken = await getToken()
         if (!clerkToken) throw new Error('No Clerk session token available')
 
-        const response = await registerLogin(clerkToken)
+        const response = await registerLogin(clerkToken, {
+          firstName: user?.firstName ?? '',
+          lastName: user?.lastName ?? '',
+          email: user?.primaryEmailAddress?.emailAddress ?? '',
+        })
         const resData = response?.data || response || {}
 
-        console.log('[useBackendAuth] Backend auth response:', resData)
+        if (import.meta.env.DEV) {
+          // eslint-disable-next-line no-console
+          console.log('[useBackendAuth] Backend auth response:', resData)
+        }
 
         return {
           client_id: resData.client_id ?? '',

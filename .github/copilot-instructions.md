@@ -6,11 +6,11 @@ Admin dashboard frontend for CheckInn, built on Vite + React 19 + TypeScript. Ba
 ## Tech Stack
 - **Routing**: TanStack Router (file-based, auto-generates `src/routeTree.gen.ts` — never edit this file manually)
 - **Server state**: TanStack Query (10s stale time; no retries in dev, ≤3 in prod)
-- **Client state**: Zustand (`src/stores/`) for auth token (cookie-persisted)
+- **Client state**: Zustand (`src/stores/`) for local UI state
 - **UI**: ShadcnUI + TailwindCSS v4 — components live in `src/components/ui/`
 - **Validation**: Zod for schemas and route search params
 - **Forms**: React Hook Form + `@hookform/resolvers/zod`
-- **Auth**: `useAuthStore` (Zustand, cookie-persisted token/session management)
+- **Auth**: Clerk (frontend identity) + Zoho Catalyst (backend session via JWT exchange)
 
 ## Developer Commands
 ```bash
@@ -78,6 +78,7 @@ All other ShadcnUI components can be safely updated via the CLI.
 - Theme (light/dark/system) managed by `ThemeProvider` in `src/context/theme-provider.tsx`
 
 ## Global Error Handling
-- 401 from any query → toast "Session expired!" + `useAuthStore.reset()` + redirect to `/401`
-- Mutation errors → `handleServerError` in `src/lib/handle-server-error.ts`
+- 401 from any query → Axios interceptor shows toast "Session expired!" + redirects to `/sign-in`
+- Backend auth failure in route guard → signs out Clerk + Catalyst, redirects to `/sign-in`
+- Mutation errors → `handleServerError` in `src/lib/handle-server-error.ts` (generic user-facing messages)
 - Unhandled route errors render `GeneralError`; 404s render `NotFoundError`

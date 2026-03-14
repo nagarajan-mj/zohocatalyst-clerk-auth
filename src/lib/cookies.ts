@@ -5,6 +5,9 @@
 
 const DEFAULT_MAX_AGE = 60 * 60 * 24 * 7 // 7 days
 
+/** Common cookie flags for security */
+const COOKIE_FLAGS = 'path=/; SameSite=Lax; Secure'
+
 /**
  * Get a cookie value by name
  */
@@ -21,7 +24,8 @@ export function getCookie(name: string): string | undefined {
 }
 
 /**
- * Set a cookie with name, value, and optional max age
+ * Set a cookie with name, value, and optional max age.
+ * Cookies are always set with `SameSite=Lax` and `Secure` flags.
  */
 export function setCookie(
   name: string,
@@ -30,7 +34,7 @@ export function setCookie(
 ): void {
   if (typeof document === 'undefined') return
 
-  document.cookie = `${name}=${value}; path=/; max-age=${maxAge}`
+  document.cookie = `${name}=${value}; ${COOKIE_FLAGS}; max-age=${maxAge}`
 }
 
 /**
@@ -39,5 +43,5 @@ export function setCookie(
 export function removeCookie(name: string): void {
   if (typeof document === 'undefined') return
 
-  document.cookie = `${name}=; path=/; max-age=0`
+  document.cookie = `${name}=; ${COOKIE_FLAGS}; max-age=0`
 }
