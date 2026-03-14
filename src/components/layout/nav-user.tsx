@@ -51,72 +51,94 @@ export function NavUser() {
             <DropdownMenuTrigger asChild>
               <SidebarMenuButton
                 size='lg'
-                className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+                className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground py-2 transition-all'
+                aria-label='User account menu'
               >
-                <Avatar className='h-8 w-8 rounded-lg'>
+                <Avatar className='ring-border size-9 rounded-md ring-1'>
                   <AvatarImage src={user.avatar} alt={user.name} />
-                  <AvatarFallback className='rounded-lg'>
+                  <AvatarFallback className='bg-secondary text-secondary-foreground rounded-md'>
                     {user.initials}
                   </AvatarFallback>
                 </Avatar>
-                <div className='grid flex-1 text-start text-sm leading-tight'>
-                  <span className='truncate font-semibold'>{user.name}</span>
-                  <span className='truncate text-xs'>{user.email}</span>
+                <div className='grid min-w-0 flex-1 text-start text-sm group-data-[collapsible=icon]:hidden'>
+                  <span className='truncate leading-none font-medium'>
+                    {user.name}
+                  </span>
+                  <span className='text-muted-foreground mt-1 truncate text-xs'>
+                    {user.email}
+                  </span>
                 </div>
-                <ChevronsUpDown className='ms-auto size-4' />
+                <ChevronsUpDown
+                  className='text-muted-foreground ms-auto size-4 shrink-0 opacity-50 transition-opacity group-hover:opacity-100 group-data-[collapsible=icon]:hidden'
+                  aria-hidden='true'
+                />
               </SidebarMenuButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent
-              className='w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg'
+              className='w-(--radix-dropdown-menu-trigger-width) min-w-64 rounded-xl p-1.5 shadow-md'
               side={isMobile ? 'bottom' : 'right'}
               align='end'
-              sideOffset={4}
+              sideOffset={8}
             >
-              <DropdownMenuLabel className='p-0 font-normal'>
-                <div className='flex items-center gap-2 px-1 py-1.5 text-start text-sm'>
-                  <Avatar className='h-8 w-8 rounded-lg'>
+              <DropdownMenuLabel className='p-2 font-normal'>
+                <div className='flex items-center gap-3 text-start text-sm'>
+                  <Avatar className='ring-border size-10 rounded-md ring-1'>
                     <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback className='rounded-lg'>
+                    <AvatarFallback className='bg-secondary text-secondary-foreground rounded-md'>
                       {user.initials}
                     </AvatarFallback>
                   </Avatar>
-                  <div className='grid flex-1 text-start text-sm leading-tight'>
-                    <span className='truncate font-semibold'>{user.name}</span>
-                    <span className='truncate text-xs'>{user.email}</span>
+                  <div className='grid min-w-0 flex-1'>
+                    <span className='truncate font-medium'>{user.name}</span>
+                    <span className='text-muted-foreground mt-0.5 truncate text-xs'>
+                      {user.email}
+                    </span>
                   </div>
                 </div>
               </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem>
-                  <Sparkles />
+              <DropdownMenuSeparator className='my-1' />
+              <DropdownMenuGroup className='p-0.5'>
+                <DropdownMenuItem className='cursor-pointer gap-2'>
+                  <Sparkles
+                    className='size-4 shrink-0 text-amber-500'
+                    aria-hidden='true'
+                  />
                   Upgrade to Pro
                 </DropdownMenuItem>
               </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuGroup>
-                <DropdownMenuItem asChild>
+              <DropdownMenuSeparator className='my-1' />
+              <DropdownMenuGroup className='p-0.5'>
+                <DropdownMenuItem asChild className='cursor-pointer gap-2'>
                   <Link to='/settings/account'>
-                    <BadgeCheck />
+                    <BadgeCheck
+                      className='size-4 shrink-0'
+                      aria-hidden='true'
+                    />
                     Account
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
+                <DropdownMenuItem asChild className='cursor-pointer gap-2'>
                   <Link to='/settings'>
-                    <CreditCard />
+                    <CreditCard
+                      className='size-4 shrink-0'
+                      aria-hidden='true'
+                    />
                     Billing
                   </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem asChild>
+                <DropdownMenuItem asChild className='cursor-pointer gap-2'>
                   <Link to='/settings/notifications'>
-                    <Bell />
+                    <Bell className='size-4 shrink-0' aria-hidden='true' />
                     Notifications
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuGroup>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setOpen(true)}>
-                <LogOut />
+              <DropdownMenuSeparator className='my-1' />
+              <DropdownMenuItem
+                onClick={() => setOpen(true)}
+                className='text-destructive focus:bg-destructive/10 focus:text-destructive cursor-pointer gap-2 p-2'
+              >
+                <LogOut className='size-4 shrink-0' aria-hidden='true' />
                 Sign out
               </DropdownMenuItem>
             </DropdownMenuContent>

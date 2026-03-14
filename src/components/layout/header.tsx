@@ -6,9 +6,16 @@ import { SidebarTrigger } from '@/components/ui/sidebar'
 type HeaderProps = React.HTMLAttributes<HTMLElement> & {
   fixed?: boolean
   ref?: React.Ref<HTMLElement>
+  showSidrbarTrigger?: boolean
 }
 
-export function Header({ className, fixed, children, ...props }: HeaderProps) {
+export function Header({
+  className,
+  fixed,
+  showSidrbarTrigger = false,
+  children,
+  ...props
+}: HeaderProps) {
   const [offset, setOffset] = useState(0)
 
   useEffect(() => {
@@ -41,8 +48,12 @@ export function Header({ className, fixed, children, ...props }: HeaderProps) {
             'after:bg-background/20 after:absolute after:inset-0 after:-z-10 after:backdrop-blur-lg'
         )}
       >
-        <SidebarTrigger variant='outline' className='max-md:scale-125' />
-        <Separator orientation='vertical' className='h-6' />
+        {showSidrbarTrigger && (
+          <>
+            <SidebarTrigger variant='outline' className='max-md:scale-125' />
+            <Separator orientation='vertical' className='h-6' />
+          </>
+        )}
         {children}
       </div>
     </header>

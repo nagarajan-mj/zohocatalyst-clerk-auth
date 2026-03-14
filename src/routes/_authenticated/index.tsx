@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { UserButton, useUser } from '@clerk/react'
+import { useUser } from '@clerk/react'
 import { Bell, Settings, User } from 'lucide-react'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -30,11 +30,11 @@ function Dashboard() {
       <Header>
         <p className='text-xl'>Dashboard</p>
         <div className='ml-auto flex items-center space-x-2'>
-          <Search />
+          <Search className='h-10 w-10' />
           <Button
             variant='ghost'
             size='icon'
-            className='bg-accent h-10 w-10 scale-95 rounded-lg'
+            className='bg-accent hover:bg-ring/50 h-10 w-10 scale-95 rounded-lg'
             asChild
           >
             <Link to='/settings'>

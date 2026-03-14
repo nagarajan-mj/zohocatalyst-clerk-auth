@@ -1,5 +1,4 @@
-import { UserProfile } from '@clerk/react'
-import { UserButton } from '@clerk/react'
+import { UserProfile, UserButton } from '@clerk/react'
 import { ConfigDrawer } from '@/components/config-drawer'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
