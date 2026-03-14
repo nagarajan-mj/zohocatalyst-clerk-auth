@@ -24,10 +24,10 @@ pnpm dev
 
 ## Scripts
 
-| Command        | Description                   |
-| -------------- | ----------------------------- |
-| `pnpm dev`     | Start dev server              |
-| `pnpm build`   | Type-check and build for prod |
-| `pnpm lint`    | Run ESLint                    |
-| `pnpm format`  | Format with Prettier          |
-| `pnpm knip`    | Find unused exports/files     |
+| Command       | Description                   |
+| ------------- | ----------------------------- |
+| `pnpm dev`    | Start dev server              |
+| `pnpm build`  | Type-check and build for prod |
+| `pnpm lint`   | Run ESLint                    |
+| `pnpm format` | Format with Prettier          |
+| `pnpm knip`   | Find unused exports/files     |

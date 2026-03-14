@@ -1,24 +1,74 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { UserButton } from '@clerk/react'
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { UserButton, useUser } from '@clerk/react'
+import { Bell, Settings, User } from 'lucide-react'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { Search } from '@/components/search'
-import { ThemeSwitch } from '@/components/theme-switch'
 
 export const Route = createFileRoute('/_authenticated/')({
   component: Dashboard,
 })
 
 function Dashboard() {
+  const { user: clerkUser } = useUser()
+
+  const user = {
+    name: clerkUser?.fullName ?? clerkUser?.firstName ?? 'User',
+    email: clerkUser?.primaryEmailAddress?.emailAddress ?? '',
+    avatar: clerkUser?.imageUrl ?? '',
+    initials:
+      `${clerkUser?.firstName?.[0] ?? ''}${clerkUser?.lastName?.[0] ?? ''}`.toUpperCase() ||
+      'U',
+    firstName: clerkUser?.firstName ?? '',
+    lastName: clerkUser?.lastName ?? '',
+  }
   return (
     <>
       <Header>
-        <Search />
-        <div className='ml-auto flex items-center space-x-4'>
-          <ThemeSwitch />
-          <UserButton />
+        <p className='text-xl'>Dashboard</p>
+        <div className='ml-auto flex items-center space-x-2'>
+          <Search />
+          <Button
+            variant='ghost'
+            size='icon'
+            className='bg-accent h-10 w-10 scale-95 rounded-lg'
+            asChild
+          >
+            <Link to='/settings'>
+              <Bell className='size-[1.2rem] opacity-70' />
+              <span className='sr-only'>Notifications</span>
+            </Link>
+          </Button>
+          <Button
+            variant='ghost'
+            size='icon'
+            className='bg-accent h-10 w-10 scale-95 rounded-lg'
+            asChild
+          >
+            <Link to='/settings'>
+              <Settings className='size-[1.2rem] opacity-70' />
+              <span className='sr-only'>Settings</span>
+            </Link>
+          </Button>
+          <Button
+            variant='ghost'
+            size='icon'
+            className='bg-accent h-9 w-9 rounded-lg'
+            asChild
+          >
+            <Avatar className=''>
+              <AvatarImage src={user.avatar} alt={user.name} />
+              <AvatarFallback className='rounded-lg'>
+                {user.initials}
+              </AvatarFallback>
+            </Avatar>
+          </Button>
         </div>
       </Header>
+      <Separator orientation='horizontal' />
       <Main>
         <div className='flex flex-1 items-center justify-center'>
           <h1 className='text-2xl font-bold'>Dashboard</h1>
