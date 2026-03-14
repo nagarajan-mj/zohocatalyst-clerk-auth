@@ -1,27 +1,75 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { UserProfile, UserButton } from '@clerk/react'
-import { ConfigDrawer } from '@/components/config-drawer'
+import { createFileRoute, Link } from '@tanstack/react-router'
+import { UserProfile } from '@clerk/react'
+import { useUser } from '@clerk/react'
+import { Bell, User, Settings as SettingsIcon } from 'lucide-react'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { Search } from '@/components/search'
-import { ThemeSwitch } from '@/components/theme-switch'
 
 export const Route = createFileRoute('/_authenticated/settings')({
   component: Settings,
 })
 
 function Settings() {
+  const { user: clerkUser } = useUser()
+
+  const user = {
+    name: clerkUser?.fullName ?? clerkUser?.firstName ?? 'User',
+    email: clerkUser?.primaryEmailAddress?.emailAddress ?? '',
+    avatar: clerkUser?.imageUrl ?? '',
+    initials:
+      `${clerkUser?.firstName?.[0] ?? ''}${clerkUser?.lastName?.[0] ?? ''}`.toUpperCase() ||
+      'U',
+    firstName: clerkUser?.firstName ?? '',
+    lastName: clerkUser?.lastName ?? '',
+  }
   return (
     <>
       <Header>
-        <Search />
-        <div className='ms-auto flex items-center space-x-4'>
-          <ThemeSwitch />
-          <ConfigDrawer />
-          <UserButton />
+        <p className='text-xl'>Settings</p>
+        <div className='ml-auto flex items-center space-x-2'>
+          <Search className='h-10 w-10' />
+          <Button
+            variant='ghost'
+            size='icon'
+            className='bg-accent hover:bg-ring/50 h-10 w-10 scale-95 rounded-lg'
+            asChild
+          >
+            <Link to='/settings'>
+              <Bell className='size-[1.2rem] opacity-70' />
+              <span className='sr-only'>Notifications</span>
+            </Link>
+          </Button>
+          <Button
+            variant='ghost'
+            size='icon'
+            className='bg-accent h-10 w-10 scale-95 rounded-lg'
+            asChild
+          >
+            <Link to='/settings'>
+              <SettingsIcon className='size-[1.2rem] opacity-70' />
+              <span className='sr-only'>Settings</span>
+            </Link>
+          </Button>
+          <Button
+            variant='ghost'
+            size='icon'
+            className='bg-accent h-9 w-9 rounded-lg'
+            asChild
+          >
+            <Avatar className=''>
+              <AvatarImage src={user.avatar} alt={user.name} />
+              <AvatarFallback className='rounded-lg bg-linear-to-r from-indigo-200 via-purple-200 to-pink-200'>
+                <User className='size-[1.2rem] opacity-70' />
+              </AvatarFallback>
+            </Avatar>
+          </Button>
         </div>
       </Header>
-
+      <Separator orientation='horizontal' />
       <Main fluid>
         <UserProfile />
       </Main>
