@@ -61,8 +61,8 @@ function Dashboard() {
           >
             <Avatar className=''>
               <AvatarImage src={user.avatar} alt={user.name} />
-              <AvatarFallback className='rounded-lg'>
-                {user.initials}
+              <AvatarFallback className='rounded-lg bg-linear-to-r from-indigo-200 via-purple-200 to-pink-200'>
+                <User className='size-[1.2rem] opacity-70' />
               </AvatarFallback>
             </Avatar>
           </Button>
