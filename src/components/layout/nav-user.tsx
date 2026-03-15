@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { Link } from '@tanstack/react-router'
 import { useUser } from '@clerk/react'
 import {
@@ -7,6 +8,7 @@ import {
   CreditCard,
   LogOut,
   Sparkles,
+  UserCircle,
 } from 'lucide-react'
 import useDialogState from '@/hooks/use-dialog-state'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -25,11 +27,13 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/components/ui/sidebar'
+import { ProfileDrawer } from '@/components/profile-drawer'
 import { SignOutDialog } from '@/components/sign-out-dialog'
 
 export function NavUser() {
   const { isMobile } = useSidebar()
   const [open, setOpen] = useDialogState()
+  const [profileOpen, setProfileOpen] = React.useState(false)
   const { user: clerkUser } = useUser()
 
   const user = {
@@ -108,6 +112,13 @@ export function NavUser() {
               </DropdownMenuGroup>
               <DropdownMenuSeparator className='my-1' />
               <DropdownMenuGroup className='p-0.5'>
+                <DropdownMenuItem
+                  className='cursor-pointer gap-2'
+                  onClick={() => setProfileOpen(true)}
+                >
+                  <UserCircle className='size-4 shrink-0' aria-hidden='true' />
+                  View Profile
+                </DropdownMenuItem>
                 <DropdownMenuItem asChild className='cursor-pointer gap-2'>
                   <Link to='/settings/account'>
                     <BadgeCheck
@@ -147,6 +158,7 @@ export function NavUser() {
       </SidebarMenu>
 
       <SignOutDialog open={!!open} onOpenChange={setOpen} />
+      <ProfileDrawer open={profileOpen} onOpenChange={setProfileOpen} />
     </>
   )
 }

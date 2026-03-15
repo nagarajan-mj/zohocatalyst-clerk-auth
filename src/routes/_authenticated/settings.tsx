@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
+import { ProfileDrawer } from '@/components/profile-drawer'
 import { Search } from '@/components/search'
 
 export const Route = createFileRoute('/_authenticated/settings')({
@@ -29,7 +30,7 @@ function Settings() {
   return (
     <>
       <Header>
-        <p className='text-xl'>Settings</p>
+        <p className='text-xl'>Dashboard</p>
         <div className='ml-auto flex items-center space-x-2'>
           <Search className='h-10 w-10' />
           <Button
@@ -46,7 +47,7 @@ function Settings() {
           <Button
             variant='ghost'
             size='icon'
-            className='bg-accent h-10 w-10 scale-95 rounded-lg'
+            className='bg-accent hover:bg-ring/50 h-10 w-10 scale-95 rounded-lg'
             asChild
           >
             <Link to='/settings'>
@@ -54,19 +55,21 @@ function Settings() {
               <span className='sr-only'>Settings</span>
             </Link>
           </Button>
-          <Button
-            variant='ghost'
-            size='icon'
-            className='bg-accent h-9 w-9 rounded-lg'
-            asChild
-          >
-            <Avatar className=''>
-              <AvatarImage src={user.avatar} alt={user.name} />
-              <AvatarFallback className='rounded-lg bg-linear-to-r from-indigo-200 via-purple-200 to-pink-200'>
-                <User className='size-[1.2rem] opacity-70' />
-              </AvatarFallback>
-            </Avatar>
-          </Button>
+          <ProfileDrawer>
+            <Button
+              variant='ghost'
+              size='icon'
+              className='bg-accent h-9 w-9 cursor-pointer rounded-lg'
+              asChild
+            >
+              <Avatar className=''>
+                <AvatarImage src={user.avatar} alt={user.name} />
+                <AvatarFallback className='rounded-lg bg-linear-to-r from-indigo-200 via-purple-200 to-pink-200'>
+                  <User className='size-[1.2rem] opacity-70' />
+                </AvatarFallback>
+              </Avatar>
+            </Button>
+          </ProfileDrawer>
         </div>
       </Header>
       <Separator orientation='horizontal' />
